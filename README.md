@@ -15,12 +15,12 @@ Para desarrolladores que ya programan y quieren entender por qué se recomiendan
 | `arquitectura/` | Capas, hexagonal, clean architecture, microservicios | Publicado |
 | `principios/` | SOLID; DRY, KISS y YAGNI; patrones de diseño | Publicado |
 | `git/` | Conventional Commits, estrategias de ramas, code review | Publicado |
-| `pruebas/` | Pirámide y trofeo, dobles de prueba, TDD | Publicado |
-| `datos/` | Transacciones y aislamiento, concurrencia optimista y pesimista, ORM y N+1 | Publicado |
-| `apis/` | REST y modelo de Richardson, idempotencia, paginación | Publicado |
+| `pruebas/` | Pirámide y trofeo, dobles de prueba, TDD, pruebas de contrato | Publicado |
+| `datos/` | Transacciones y aislamiento, concurrencia optimista y pesimista, ORM y N+1, índices, migraciones de esquema | Publicado |
+| `apis/` | REST y modelo de Richardson, idempotencia, paginación, versionado y compatibilidad | Publicado |
 | `sistemas-distribuidos/` | Outbox y eventos, sagas, timeouts, reintentos y circuit breaker | Publicado |
-| `seguridad/` | Sesiones y JWT, autorización y BOLA, validación e inyección | Publicado |
-| `operaciones/` | Logs, métricas y trazas, caché, CI/CD y feature flags | Publicado |
+| `seguridad/` | Sesiones y JWT, autorización y BOLA, validación e inyección, OAuth 2.0 y PKCE, manejo de secretos | Publicado |
+| `operaciones/` | Logs, métricas y trazas, caché, CI/CD y feature flags, SLI, SLO y alertas | Publicado |
 | `modelado-de-dominio/` | Lenguaje ubicuo y contextos, entidades y objetos de valor, agregados | Publicado |
 | `concurrencia/` | Condiciones de carrera y memoria compartida, bloqueos y deadlocks, hilos virtuales | Publicado |
 
