@@ -22,7 +22,7 @@ Para desarrolladores que ya programan y quieren entender por qué se recomiendan
 | `seguridad/` | Sesiones y JWT, autorización y BOLA, validación e inyección, OAuth 2.0 y PKCE, manejo de secretos | Publicado |
 | `operaciones/` | Logs, métricas y trazas, caché, CI/CD y feature flags, SLI, SLO y alertas | Publicado |
 | `modelado-de-dominio/` | Lenguaje ubicuo y contextos, entidades y objetos de valor, agregados | Publicado |
-| `concurrencia/` | Condiciones de carrera y memoria compartida, bloqueos y deadlocks | Publicado |
+| `concurrencia/` | Condiciones de carrera y memoria compartida, bloqueos y deadlocks, hilos virtuales | Publicado |
 
 ## Cómo leer cada página
 
