@@ -5,7 +5,10 @@
 exclude = ['^https://doi\.org/10\.1145/', '^https://dl\.acm\.org/', '^https://www\.melconway\.com/', '^https://[a-z0-9-]+\.substack\.com/', '^https://www\.sec\.gov/']
 exclude_path = ['(^|/)node_modules/', '(^|/)\.vale/styles/']
 include_fragments = "full"
-accept = ["200..=299", "429"]
+# web.archive.org también responde 503 Service Unavailable de forma intermitente, cada vez en una copia distinta.
+# Un 503 indica que el servidor no está disponible en ese momento, no que el enlace esté roto, así que se acepta.
+# lychee 0.24 no permite un `accept` por host; cuando la acción use una versión que lo permita, conviene limitarlo a web.archive.org.
+accept = ["200..=299", "429", "503"]
 # web.archive.org responde con 500 y errores de HTTP/2 de forma intermitente; la causa probable es el exceso de peticiones simultáneas.
 # Se reintenta más veces, con más espera, y esos fallos no se guardan en la caché.
 max_retries = 5
