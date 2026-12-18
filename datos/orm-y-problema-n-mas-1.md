@@ -1,6 +1,6 @@
 # ORM y el problema N+1
 
-<!-- cspell:words ORM ORMs Hibernate Jakarta EntityGraph roundtrip LINQ lineas JPQL milisegundo resumenes -->
+<!-- cspell:words conexion ORM ORMs Hibernate Jakarta EntityGraph roundtrip LINQ lineas JPQL milisegundo resumenes -->
 
 > **Tipo de página:** explicación. Te ayuda a entender por qué aparece el problema N+1 y cómo evitarlo; no es una guía de optimización de Hibernate ni de EF Core.
 
@@ -113,7 +113,106 @@ interface PedidoRepository extends JpaRepository<PedidoEntity, UUID> {
 
 Las tres versiones devuelven los mismos datos a la pantalla. La primera hace 301 consultas para 300 pedidos; las otras dos, una.
 
-En C# con .NET 8 y EF Core, la carga anticipada es `.Include(p => p.Lineas)` y la proyección es un `.Select(p => new ResumenDePedido(...))` en LINQ.
+**En C# con .NET 8 y EF Core.** Comprobado: compilado y ejecutado con .NET SDK 8.0.134, EF Core 8.0.11 y SQLite en memoria. Un interceptor cuenta los comandos que EF Core envía a la base. La carga diferida usa el paquete `Microsoft.EntityFrameworkCore.Proxies`, que solo actúa sobre propiedades de navegación `virtual`. Los importes están en centavos con `long` porque, en nuestra prueba con EF Core 8, el proveedor de SQLite no pudo traducir `Sum` sobre `decimal` y lanzó una excepción; con SQL Server o PostgreSQL usarías `decimal`.
+
+```csharp
+using System.Data.Common;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
+
+using var conexion = new SqliteConnection("DataSource=:memory:");
+conexion.Open();
+var contador = new ContadorDeConsultas();
+var opciones = new DbContextOptionsBuilder<TiendaContext>()
+    .UseSqlite(conexion)
+    .UseLazyLoadingProxies()
+    .AddInterceptors(contador)
+    .Options;
+
+using (var db = new TiendaContext(opciones))
+{
+    db.Database.EnsureCreated();
+    for (var i = 0; i < 300; i++)
+    {
+        var pedido = new Pedido { Id = Guid.NewGuid(), ClienteId = "c-1" };
+        pedido.Lineas.Add(new Linea { Id = Guid.NewGuid(), SubtotalEnCentavos = 1000 });
+        pedido.Lineas.Add(new Linea { Id = Guid.NewGuid(), SubtotalEnCentavos = 500 });
+        db.Pedidos.Add(pedido);
+    }
+    db.SaveChanges();
+}
+
+// Con N+1: las líneas se cargan de forma diferida, una consulta por pedido.
+using (var db = new TiendaContext(opciones))
+{
+    contador.Consultas = 0;
+    var pedidos = db.Pedidos.Where(p => p.ClienteId == "c-1").ToList();
+    var total = pedidos.Sum(p => p.Lineas.Sum(l => l.SubtotalEnCentavos));
+    Console.WriteLine($"Diferida:   total {total}, {contador.Consultas} consultas");
+}
+
+// Carga anticipada en esta consulta.
+using (var db = new TiendaContext(opciones))
+{
+    contador.Consultas = 0;
+    var pedidos = db.Pedidos.Include(p => p.Lineas).Where(p => p.ClienteId == "c-1").ToList();
+    var total = pedidos.Sum(p => p.Lineas.Sum(l => l.SubtotalEnCentavos));
+    Console.WriteLine($"Include:    total {total}, {contador.Consultas} consultas");
+}
+
+// Proyección a DTO: sin entidades.
+using (var db = new TiendaContext(opciones))
+{
+    contador.Consultas = 0;
+    var resumenes = db.Pedidos
+        .Where(p => p.ClienteId == "c-1")
+        .Select(p => new ResumenDePedido(p.Id, p.Lineas.Count, p.Lineas.Sum(l => l.SubtotalEnCentavos)))
+        .ToList();
+    Console.WriteLine($"Proyección: total {resumenes.Sum(r => r.TotalEnCentavos)}, {contador.Consultas} consultas");
+}
+
+public class Pedido
+{
+    public Guid Id { get; set; }
+    public string ClienteId { get; set; } = "";
+    public virtual List<Linea> Lineas { get; set; } = new(); // virtual: el proxy la carga de forma diferida
+}
+
+public class Linea
+{
+    public Guid Id { get; set; }
+    public long SubtotalEnCentavos { get; set; }
+    public virtual Pedido Pedido { get; set; } = null!;
+}
+
+public record ResumenDePedido(Guid Id, int CantidadDeLineas, long TotalEnCentavos);
+
+public class TiendaContext(DbContextOptions<TiendaContext> opciones) : DbContext(opciones)
+{
+    public DbSet<Pedido> Pedidos => Set<Pedido>();
+}
+
+public class ContadorDeConsultas : DbCommandInterceptor
+{
+    public int Consultas;
+
+    public override InterceptionResult<DbDataReader> ReaderExecuting(
+        DbCommand comando, CommandEventData datos, InterceptionResult<DbDataReader> resultado)
+    {
+        Consultas++;
+        return resultado;
+    }
+}
+```
+
+```text
+Diferida:   total 450000, 301 consultas
+Include:    total 450000, 1 consultas
+Proyección: total 450000, 1 consultas
+```
+
+Con 300 pedidos, la carga diferida hizo 301 consultas y las otras dos versiones, una. A diferencia de JPA, EF Core no carga nada de forma diferida si no lo activas: sin los *proxies*, `p.Lineas` llega vacía en lugar de disparar consultas. Lo comprobamos quitando `UseLazyLoadingProxies()`: el total salió en 0 sin ningún error, una falla más silenciosa que el N+1.
 
 ## Referencias
 
@@ -122,5 +221,6 @@ En C# con .NET 8 y EF Core, la carga anticipada es `.Include(p => p.Lineas)` y l
 - Eclipse Foundation (2022). *Jakarta Persistence 3.1 Specification*. <https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1.html> (consultado el 2026-10-28; [copia archivada](https://web.archive.org/web/20261008214808/https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1.html)). Valores por defecto de `fetch` en cada tipo de relación.
 - Spring (s. f.). *JPA Query Methods* (sección *Configuring Fetch- and LoadGraphs*). <https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html> (consultado el 2026-10-28; [copia archivada](https://web.archive.org/web/20261005125830/https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html)). Uso de `@EntityGraph`.
 - Microsoft (s. f.). *Efficient Querying (EF Core)*. <https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying> (consultado el 2026-10-28; [copia archivada](https://web.archive.org/web/20260926083532/https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying)). El problema N+1 con carga diferida y su solución con `Include` o proyecciones.
+- Microsoft (s. f.). *Lazy Loading of Related Data* (EF Core). <https://learn.microsoft.com/en-us/ef/core/querying/related-data/lazy> (consultado el 2026-12-18; [copia archivada](https://web.archive.org/web/20261113132024/https://learn.microsoft.com/en-us/ef/core/querying/related-data/lazy)). Paquete `Microsoft.EntityFrameworkCore.Proxies`, `UseLazyLoadingProxies`, navegaciones `virtual` y la advertencia sobre el problema N+1.
 
-Última revisión: 2026-10-28
+Última revisión: 2026-12-18
