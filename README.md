@@ -1,8 +1,8 @@
 # Tips de ingenieros
 
-Referencia en español sobre ingeniería de software: estilos de arquitectura, principios de diseño, pruebas, datos, APIs, sistemas distribuidos, seguridad, operaciones y prácticas de trabajo con Git. Cada página explica una idea con palabras propias, dice cuándo **no** conviene usarla y cita las fuentes originales para que puedas comprobar lo que afirma.
+Referencia en español sobre ingeniería de software: estilos de arquitectura, principios de diseño, pruebas, datos, APIs, sistemas distribuidos, seguridad, operaciones, modelado de dominio, concurrencia y prácticas de trabajo con Git. Cada página explica una idea con palabras propias, dice cuándo **no** conviene usarla y cita las fuentes originales para que puedas comprobar lo que afirma.
 
-> **Estado:** el plan inicial está completo, con nueve apartados. Las páginas se agregan o se corrigen de a una, por pull request.
+> **Estado:** el plan inicial de nueve apartados está completo y ya se sumaron modelado de dominio y concurrencia, así que hoy son once. Las páginas se agregan o se corrigen de a una, por pull request.
 
 ## Para quién es
 
