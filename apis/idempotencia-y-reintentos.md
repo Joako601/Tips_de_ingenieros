@@ -11,7 +11,7 @@ Un cliente envía `POST /pedidos`. El servidor crea el pedido, cobra la tarjeta 
 - La petición nunca llegó y no pasó nada.
 - La petición llegó y se procesó, pero se perdió la respuesta.
 
-Si el cliente no reintenta, el pedido puede no existir. Si reintenta a ciegas, el cliente puede terminar con dos pedidos y dos cobros. Las bibliotecas HTTP, los balanceadores y las aplicaciones móviles reintentan solas ante errores de red, así que este caso es más frecuente de lo que parece.
+Si el cliente no reintenta, el pedido puede no existir. Si reintenta a ciegas, el cliente puede terminar con dos pedidos y dos cobros. Las bibliotecas HTTP, los balanceadores y las aplicaciones móviles reintentan solas ante errores de red, así que este caso es más frecuente de lo que parece. Cuándo y cuánto reintentar lo trata [*timeouts*, reintentos y *circuit breaker*](../sistemas-distribuidos/timeouts-reintentos-y-circuit-breaker.md); esta página trata cómo lograr que un reintento no duplique el efecto.
 
 ## La idea central
 
@@ -123,4 +123,4 @@ En C# con .NET 8 la estructura es la misma, con un índice único en EF Core y `
 - Stripe (s. f.). *Idempotent requests*. <https://docs.stripe.com/api/idempotent_requests> (consultado el 2026-10-29; [copia archivada](https://web.archive.org/web/20261021202245/https://docs.stripe.com/api/idempotent_requests)). Comparación de parámetros, eliminación de claves después de 24 horas y claves ignoradas en `GET` y `DELETE`.
 - Jena, J., Dalal, S. y Tishkin, D. (2026). *The Idempotency-Key HTTP Header Field* (draft-ietf-httpapi-idempotency-key-header-08, Internet-Draft). <https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/> (consultado el 2026-10-29; [copia archivada](https://web.archive.org/web/20260903124749/https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/)). Propuesta de estandarización de la cabecera; todavía no es un RFC.
 
-Última revisión: 2026-10-29
+Última revisión: 2026-12-18

@@ -45,7 +45,7 @@ flowchart TD
 - **DRY cuando dos bloques de código se parecen por casualidad pero representan conocimientos distintos.** Si dos validaciones tienen la misma forma hoy pero pertenecen a conceptos que evolucionan por separado, unirlas acopla ambos módulos. En la edición del 20.º aniversario de *The Pragmatic Programmer*, Hunt y Thomas recalcan que DRY trata sobre conocimiento, no sobre texto idéntico.
 - **DRY entre límites de servicios o capas.** Compartir la misma clase entre la entidad de base de datos (`PedidoEntity`) y el modelo de la API REST (`PedidoResponse`) para "no repetir campos" ata el contrato público de tu API al esquema de tablas.
 - **KISS confundido con escribir menos caracteres o ignorar el dominio.** Un método de una línea con expresiones regulares crípticas es corto pero no es simple. Y cuando el negocio es complejo, un modelo demasiado plano empuja esa complejidad hacia condicionales sueltos.
-- **YAGNI como excusa para escribir código desordenado.** Martin Fowler aclara que YAGNI solo funciona si cambiar el código es barato y que no justifica descuidar la salud del código: necesita pruebas automáticas y refactorización constante. Tampoco aplica cuando el costo de cambiar después es altísimo, como en contratos públicos de una API ya publicada o migraciones destructivas de datos.
+- **YAGNI como excusa para escribir código desordenado.** Martin Fowler aclara que YAGNI solo funciona si cambiar el código es barato y que no justifica descuidar la salud del código: necesita [pruebas automáticas](../pruebas/piramide-y-trofeo.md) y refactorización constante. Tampoco aplica cuando el costo de cambiar después es altísimo, como en [contratos públicos de una API ya publicada](../apis/versionado-y-compatibilidad.md) o [migraciones destructivas de datos](../datos/migraciones-de-esquema.md).
 
 ## Qué se gana y qué se pierde
 
@@ -124,4 +124,4 @@ En C# con .NET 8 se expresa igual: un `record` o clase `Pedido` que valida sus i
 - Metz, S. (2016). *The Wrong Abstraction*. <https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction> (consultado el 2026-10-24; [copia archivada](https://web.archive.org/web/20261004225443/https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction)). Explicación del costo de unificar código parecido bajo una abstracción prematura.
 - Hickey, R. (2011). *Simple Made Easy*. Charla en Strange Loop. <https://www.infoq.com/presentations/Simple-Made-Easy/> (consultado el 2026-10-24). Distinción entre simple y fácil.
 
-Última revisión: 2026-10-24
+Última revisión: 2026-12-18

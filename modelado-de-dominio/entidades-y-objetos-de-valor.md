@@ -42,7 +42,7 @@ Tres reglas de diseño que salen de las fuentes:
 
 - **Cuando no hay reglas de negocio sobre el concepto.** Un campo de texto que solo se guarda y se muestra no necesita su propia clase; envolverlo en un tipo de valor sin validación añade código sin proteger nada.
 - **Para modelar con identidad lo que no la necesita.** Es el caso contrario: dar `id` a cada dirección o a cada importe crea tablas, claves y comparaciones que el negocio no usa.
-- **Para forzar inmutabilidad donde el concepto cambia con el tiempo.** El estado de un pedido cambia a lo largo de su vida; eso es una entidad, no un valor.
+- **Para forzar inmutabilidad donde el concepto cambia con el tiempo.** El estado de un pedido cambia a lo largo de su vida; eso es una entidad, no un valor. En el modelo, esa entidad suele ser la raíz de un [agregado](agregados.md) que hace cumplir las reglas del pedido.
 
 ## Qué se gana y qué se pierde
 
@@ -112,4 +112,4 @@ Las tres últimas líneas muestran la diferencia: en el valor manda el contenido
 - Evans, E. (2003). *Domain-Driven Design: Tackling Complexity in the Heart of Software*. Addison-Wesley. Libro donde se formulan los patrones; no se consultó su texto, y la página se apoya en el resumen del propio Evans de 2015.
 - Fowler, M. (2016). *ValueObject*. <https://martinfowler.com/bliki/ValueObject.html> (consultado el 2026-11-09; [copia archivada](https://web.archive.org/web/20261021181310/https://martinfowler.com/bliki/ValueObject.html)). Igualdad por valor, regla de inmutabilidad y el problema de los objetos mutables compartidos.
 
-Última revisión: 2026-11-09
+Última revisión: 2026-12-18

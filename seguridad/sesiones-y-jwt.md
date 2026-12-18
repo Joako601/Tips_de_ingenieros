@@ -12,7 +12,7 @@ El usuario demuestra quién es una vez, con su contraseña. HTTP no guarda memor
 
 **Sesión con estado.** El servidor guarda los datos de la sesión (quién es el usuario, cuándo entró) y entrega al navegador un identificador opaco, normalmente en una cookie. En cada petición el servidor busca ese identificador y recupera los datos. OWASP pide que el identificador no tenga significado propio y que tenga al menos 64 bits de entropía, para que no se pueda adivinar ni contenga información que revelar.
 
-**Token firmado (JWT).** El servidor entrega un token que **lleva los datos consigo**. Según el RFC 7519, un JWT es un formato compacto para transportar afirmaciones (*claims*) sobre un sujeto, como un objeto JSON protegido con una firma (JWS) o cifrado (JWE). El RFC define afirmaciones registradas, entre ellas quién lo emitió (`iss`), de quién habla (`sub`), para quién es (`aud`), cuándo caduca (`exp`) y un identificador único (`jti`). Quien recibe el token verifica la firma y no necesita consultar una base de datos.
+**Token firmado (JWT).** El servidor entrega un token que **lleva los datos consigo**. Según el RFC 7519, un JWT es un formato compacto para transportar afirmaciones (*claims*) sobre un sujeto, como un objeto JSON protegido con una firma (JWS) o cifrado (JWE). El RFC define afirmaciones registradas, entre ellas quién lo emitió (`iss`), de quién habla (`sub`), para quién es (`aud`), cuándo caduca (`exp`) y un identificador único (`jti`). Quien recibe el token verifica la firma y no necesita consultar una base de datos. Saber quién es el usuario no basta para decidir qué puede hacer; eso es [autorización](autorizacion-y-bola.md).
 
 La diferencia de fondo es **dónde vive el estado**: en la sesión, en el servidor; en el JWT puro, dentro del token que tiene el cliente.
 
@@ -44,7 +44,7 @@ Con JWT el flujo cambia: no hay almacén de sesiones en cada petición, pero hay
 
 La revocación es la diferencia práctica más importante. El RFC 7519 no define ningún mecanismo para invalidar un token antes de su `exp`; solo menciona `jti` para evitar repeticiones. Revocar un JWT puro antes de que caduque exige algo fuera del estándar, como una lista de tokens bloqueados, y esa lista vuelve a ser estado en el servidor.
 
-El RFC 9700 (buenas prácticas de seguridad de OAuth 2.0) añade una exigencia para los clientes públicos, como una aplicación web o móvil: sus *refresh tokens* deben estar vinculados al emisor del token o usar **rotación**, de modo que cada uso entregue uno nuevo y el anterior deje de servir.
+El RFC 9700 (buenas prácticas de seguridad de [OAuth 2.0](oauth-y-pkce.md)) añade una exigencia para los clientes públicos, como una aplicación web o móvil: sus *refresh tokens* deben estar vinculados al emisor del token o usar **rotación**, de modo que cada uso entregue uno nuevo y el anterior deje de servir.
 
 ## Cuándo no usarlo
 
@@ -101,4 +101,4 @@ En .NET 8 la estructura es la misma: autenticación con cookie para la web propi
 - Lodderstedt, T., Bradley, J., Labunets, A. y Fett, D. (2025). *RFC 9700: Best Current Practice for OAuth 2.0 Security*. <https://www.rfc-editor.org/rfc/rfc9700> (consultado el 2026-11-04). Sección 2.2.2: *refresh tokens* de clientes públicos vinculados al emisor o con rotación.
 - OWASP (s. f.). *Session Management Cheat Sheet*. <https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html> (consultado el 2026-11-04). Identificador opaco y con entropía, atributos de la cookie, renovación, expiración, invalidación en el servidor y no usar `localStorage`.
 
-Última revisión: 2026-11-04
+Última revisión: 2026-12-18

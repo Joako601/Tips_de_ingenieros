@@ -17,7 +17,7 @@ Para que `main` esté siempre desplegable aunque una función esté a medias, ha
 - **Desplegar** es un acto técnico: el código llega a producción.
 - **Lanzar** es un acto de producto: la función queda disponible para los usuarios.
 
-La herramienta que los separa es el ***feature flag*** (o *feature toggle*, interruptor de funcionalidad). Pete Hodgson, en su artículo en el sitio de Fowler, describe los **interruptores de lanzamiento** (*release toggles*) como una forma de enviar a producción código sin terminar, latente, que quizá nunca se encienda; permiten además integrar a `main` con frecuencia y que el equipo de producto decida cuándo lanzar.
+La herramienta que los separa es el ***feature flag*** (o *feature toggle*, interruptor de funcionalidad). Pete Hodgson, en su artículo en el sitio de Fowler, describe los **interruptores de lanzamiento** (*release toggles*) como una forma de enviar a producción código sin terminar, latente, que quizá nunca se encienda; permiten además [integrar a `main` con frecuencia](../git/estrategias-de-ramas.md) y que el equipo de producto decida cuándo lanzar.
 
 Hodgson distingue cuatro categorías, con vidas muy distintas:
 
@@ -51,7 +51,7 @@ Hodgson advierte del costo: cada interruptor añade lógica condicional, abstrac
 - **Para cambios pequeños y seguros.** Un cambio que se integra y se despliega en una hora no necesita interruptor; añadirlo duplica el camino que hay que probar.
 - **Como configuración permanente disfrazada.** Una opción que va a quedarse para siempre es configuración, no un interruptor de lanzamiento; trátala como tal.
 - **Para esconder trabajo que no vas a terminar.** Un interruptor apagado indefinidamente es código muerto que sigue costando mantenimiento.
-- **Para cambios que no se pueden encender y apagar,** como una migración de esquema que ya borró datos. El interruptor controla qué código corre, no deshace efectos en los datos.
+- **Para cambios que no se pueden encender y apagar,** como una [migración de esquema](../datos/migraciones-de-esquema.md) que ya borró datos. El interruptor controla qué código corre, no deshace efectos en los datos.
 
 ## Qué se gana y qué se pierde
 
@@ -127,4 +127,4 @@ Los dos caminos de `calcularEnvio` se pueden probar fijando la decisión sin toc
 - Humble, J. y Farley, D. (2010). *Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation*. Addison-Wesley. Citado a través de Fowler, que lo llama el libro fundacional del tema; no se consultó el texto.
 - U.S. Securities and Exchange Commission (2013). *In the Matter of Knight Capital Americas LLC* (Securities Exchange Act Release No. 34-70694, 16 de octubre de 2013). <https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf> (consultado el 2026-11-04; [copia archivada](https://web.archive.org/web/20261021042643/https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf)). Párrafos 12 a 15: despliegue del código nuevo, bandera reutilizada, código Power Peg aún presente y servidor sin actualizar.
 
-Última revisión: 2026-11-04
+Última revisión: 2026-12-18
