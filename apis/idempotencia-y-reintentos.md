@@ -49,6 +49,8 @@ Para que funcione, el servidor tiene que cumplir tres condiciones:
 
 Las claves no se guardan para siempre. Stripe, por ejemplo, permite eliminarlas cuando tienen al menos 24 horas, y si después llega la misma clave la trata como una petición nueva.
 
+El mismo problema aparece en sentido contrario cuando tu servicio recibe avisos de otro sistema: un proveedor que reintenta un [*webhook*](webhooks.md) puede entregarte el mismo evento dos veces, y ahí el identificador de la entrega cumple el papel de la clave.
+
 ## Cuándo no usarlo
 
 - **En operaciones que ya son idempotentes.** Un `PUT /pedidos/123/direccion` con la dirección completa o un `DELETE` no necesitan clave: repetirlos ya da el mismo resultado. Stripe ignora la clave en `GET` y `DELETE` por ese motivo.
