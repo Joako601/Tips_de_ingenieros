@@ -34,7 +34,7 @@ flowchart LR
 
 Para que la parte humana funcione, hay tres prácticas que aparecen en las fuentes:
 
-- **Cambios pequeños.** Google la considera probablemente la práctica más importante para que la revisión sea ágil: un cambio chico se entiende rápido, se revisa en el día y, si introduce un error, encontrarlo cuesta poco.
+- **Cambios pequeños.** Google la considera probablemente la práctica más importante para que la revisión sea ágil: un cambio chico se entiende rápido, se revisa en el día y, si introduce un error, encontrarlo cuesta poco. Las ramas cortas que describe [estrategias de ramas](estrategias-de-ramas.md) empujan en la misma dirección.
 - **Automatizar lo mecánico.** Lo que una herramienta puede comprobar no debería consumir la atención de quien revisa. Así puede concentrarse en lo que importa en lugar del formato.
 - **Etiquetar la severidad de los comentarios.** La guía de revisión de Google propone prefijos como `Nit:` (detalle menor), `Optional:` (sugerencia) y `FYI:` (información para el futuro). Sin etiquetas, quien recibe la revisión suele tomar todos los comentarios como obligatorios.
 
@@ -43,7 +43,7 @@ Para que la parte humana funcione, hay tres prácticas que aparecen en las fuent
 La revisión antes de integrar es la regla en la mayoría de los equipos, pero hay casos en que no es la mejor herramienta:
 
 - **Programación en pareja o en grupo.** Si dos personas escribieron el cambio juntas, ya hubo una revisión continua. Una segunda revisión puede seguir siendo útil, pero exigir el mismo proceso que para un cambio individual duplica el trabajo.
-- **Como sustituto de pruebas automáticas.** Una persona no puede ejecutar mentalmente todos los casos. Si la revisión es la única red de seguridad, los errores van a pasar.
+- **Como sustituto de pruebas automáticas.** Una persona no puede ejecutar mentalmente todos los casos. Si la revisión es la única red de seguridad, los errores van a pasar. Para decidir qué pruebas escribir, ver [la pirámide y el trofeo](../pruebas/piramide-y-trofeo.md).
 - **Cambios urgentes en un incidente.** Esperar una revisión completa mientras producción está caída puede costar más que revisar después. Si el equipo lo permite, que sea una excepción explícita y con revisión posterior.
 
 ## Qué se gana y qué se pierde
@@ -98,4 +98,4 @@ Quien recibe la revisión sabe qué tiene que resolver antes de integrar (el com
 - Winters, T., Manshreck, T. y Wright, H. (2020). *Software Engineering at Google*. O'Reilly Media. Cap. 9 (*Code Review*). <https://abseil.io/resources/swe-book/html/ch09.html> (consultado el 2026-10-27; [copia archivada](https://web.archive.org/web/20261006183910/https://abseil.io/resources/swe-book/html/ch09.html)). Beneficios de la revisión, cambios pequeños, automatización y deferencia al enfoque del autor.
 - Google (s. f.). *How to write code review comments*. Google Engineering Practices Documentation. <https://google.github.io/eng-practices/review/reviewer/comments.html> (consultado el 2026-10-27; [copia archivada](https://web.archive.org/web/20260922091005/https://google.github.io/eng-practices/review/reviewer/comments.html)). Etiquetas de severidad para los comentarios.
 
-Última revisión: 2026-10-27
+Última revisión: 2026-12-18

@@ -41,7 +41,7 @@ LIMIT 20;
 
 Para que el cursor sea rápido hacen falta dos cosas:
 
-- **Un índice que coincida con el orden**, en este caso `(fecha_creacion DESC, id DESC)`.
+- **Un [índice](../datos/indices.md) que coincida con el orden**, en este caso `(fecha_creacion DESC, id DESC)`.
 - **Un orden total.** Si dos pedidos tienen la misma fecha, sin el `id` como desempate se pueden saltar o repetir filas.
 
 En la API, el cursor se entrega como un valor opaco. Las guías de diseño de APIs de Google (AIP-158) lo llaman `page_token`: la respuesta incluye un `next_page_token`, el cliente lo devuelve para pedir la página siguiente, y la ausencia de ese campo indica que no hay más páginas.
@@ -64,7 +64,7 @@ En la API, el cursor se entrega como un valor opaco. Las guías de diseño de AP
 - **"`OFFSET 100000 LIMIT 20` es rápido porque solo devuelve 20 filas."** Devuelve 20, pero lee 100 020. En el ejemplo de abajo, PostgreSQL recorre 100 020 entradas del índice para entregar las últimas 20.
 - **"El desplazamiento solo es un problema de rendimiento."** Winand muestra el otro problema: si entra un pedido nuevo entre la página 1 y la 2, todo se corre una posición y el último elemento de la página 1 vuelve a aparecer al principio de la 2.
 - **"El cursor tiene que ser el `id`."** Puede ser cualquier combinación de columnas que defina un orden total. Lo habitual es el campo por el que se ordena más el `id` como desempate.
-- **"Exponer el cursor como `?despues_de_id=123` está bien."** Funciona, pero ata la API a la consulta interna. Un valor opaco, como los `page_token` de Google, permite cambiar la implementación sin romper a los clientes.
+- **"Exponer el cursor como `?despues_de_id=123` está bien."** Funciona, pero ata la API a la consulta interna. Un valor opaco, como los `page_token` de Google, permite cambiar la implementación sin romper a los clientes, que es lo que busca [versionado y compatibilidad](versionado-y-compatibilidad.md).
 
 ## Ejemplo
 
@@ -119,4 +119,4 @@ Spring Data también ofrece paginación por cursor con `KeysetScrollPosition` y 
 - Google (s. f.). *AIP-158: Pagination*. <https://google.aip.dev/158> (consultado el 2026-10-29; [copia archivada](https://web.archive.org/web/20260926083905/https://google.aip.dev/158)). `page_size`, `page_token` y `next_page_token` como cursor opaco.
 - Spring (s. f.). *Scrolling* (Spring Data Commons Reference). <https://docs.spring.io/spring-data/commons/reference/repositories/scrolling.html> (consultado el 2026-10-29; [copia archivada](https://web.archive.org/web/20260401212600/https://docs.spring.io/spring-data/commons/reference/repositories/scrolling.html)). Paginación por cursor con `KeysetScrollPosition` y `Window`.
 
-Última revisión: 2026-10-29
+Última revisión: 2026-12-18

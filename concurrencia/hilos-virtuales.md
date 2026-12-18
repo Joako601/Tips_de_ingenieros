@@ -133,7 +133,45 @@ spring:
       enabled: true
 ```
 
-En C# con .NET 8, el mismo objetivo se logra con otro enfoque: `await` no bloquea el hilo mientras la tarea espera, pero el código se escribe de forma explícita como asíncrono.
+En C# con .NET 8, el mismo objetivo se logra con otro enfoque: `await` no bloquea el hilo mientras la tarea espera, pero el código se escribe de forma explícita como asíncrono. Comprobado: el programa siguiente se compiló y se ejecutó tres veces con .NET SDK 8.0.134 en la misma clase de máquina de 4 procesadores. Son las mismas diez mil consultas de 100 ms, primero bloqueando con `Thread.Sleep` dentro del *pool* de hilos y después con `await Task.Delay`:
+
+```csharp
+using System.Diagnostics;
+
+const int Pedidos = 10_000;
+var esperaDeES = TimeSpan.FromMilliseconds(100);
+
+// Bloqueante: cada tarea ocupa un hilo del pool mientras espera.
+int ConsultarEstadoBloqueante(int pedidoId)
+{
+    Thread.Sleep(esperaDeES); // espera, no cálculo
+    return pedidoId;
+}
+
+// Asíncrona: mientras espera, la tarea no ocupa ningún hilo.
+async Task<int> ConsultarEstadoAsync(int pedidoId)
+{
+    await Task.Delay(esperaDeES); // en una aplicación real, una llamada de E/S con await
+    return pedidoId;
+}
+
+async Task Medir(string nombre, Func<int, Task<int>> consulta)
+{
+    var reloj = Stopwatch.StartNew();
+    var resultados = await Task.WhenAll(Enumerable.Range(0, Pedidos).Select(consulta));
+    Console.WriteLine($"{nombre,-28} {resultados.Length,5} pedidos en {reloj.ElapsedMilliseconds,5} ms");
+}
+
+await Medir("Thread.Sleep en el pool", id => Task.Run(() => ConsultarEstadoBloqueante(id)));
+await Medir("await Task.Delay", ConsultarEstadoAsync);
+```
+
+```text
+Thread.Sleep en el pool      10000 pedidos en 50819 ms
+await Task.Delay             10000 pedidos en   117 ms
+```
+
+La versión con `await` tardó entre 112 y 117 ms en las tres ejecuciones, del mismo orden que los hilos virtuales. La versión bloqueante tardó entre 45 y 51 s, peor que el pool fijo de Java, porque el *pool* de .NET no empieza con 200 hilos: según Microsoft, crea hilos a demanda hasta un mínimo y, pasado ese mínimo, puede crear más o esperar a que terminen tareas. Mientras tanto, las tareas bloqueadas retienen los pocos hilos que hay. La diferencia de fondo es dónde se paga: Java 21 permite escribir código bloqueante sin bloquear el hilo del sistema, mientras que .NET pide que la asincronía esté escrita con `async` y `await` en toda la cadena de llamadas.
 
 ## Referencias
 
@@ -145,5 +183,6 @@ En C# con .NET 8, el mismo objetivo se logra con otro enfoque: `await` no bloque
 - Spring (s. f.). *Task Execution and Scheduling* (Spring Boot 3.4 Reference). <https://docs.spring.io/spring-boot/3.4/reference/features/task-execution-and-scheduling.html> (consultado el 2026-12-17; [copia archivada](https://web.archive.org/web/20260224234844/https://docs.spring.io/spring-boot/3.4/reference/features/task-execution-and-scheduling.html)). `SimpleAsyncTaskExecutor` y `SimpleAsyncTaskScheduler` con hilos virtuales.
 - Spring (s. f.). *Overview* (Spring WebFlux, Spring Framework Reference). <https://docs.spring.io/spring-framework/reference/web/webflux/new-framework.html> (consultado el 2026-12-17). Secciones *Overview*, *Applicability* y *Concurrency Model*: por qué existe WebFlux y cuándo conviene Spring MVC.
 - Microsoft (s. f.). *Asynchronous programming with async and await*. <https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/> (consultado el 2026-12-17; [copia archivada](https://web.archive.org/web/20261213184511/https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/)). `await` no bloquea el hilo mientras la tarea espera.
+- Microsoft (s. f.). *The managed thread pool*. <https://learn.microsoft.com/en-us/dotnet/standard/threading/the-managed-thread-pool> (consultado el 2026-12-18; [copia archivada](https://web.archive.org/web/20261003150602/https://learn.microsoft.com/en-us/dotnet/standard/threading/the-managed-thread-pool)). Secciones *Thread pool minimums* y *When not to use thread pool threads*: hilos creados a demanda hasta un mínimo y tareas bloqueadas que impiden que otras empiecen.
 
-Última revisión: 2026-12-17
+Última revisión: 2026-12-18

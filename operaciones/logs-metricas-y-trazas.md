@@ -25,7 +25,7 @@ El libro de SRE de Google, en el capítulo sobre monitoreo de sistemas distribui
 - **Errores:** la tasa de peticiones que fallan, ya sea de forma explícita (un 500), implícita (un 200 con el contenido equivocado) o por política (una respuesta que supera el objetivo de latencia).
 - **Saturación:** qué tan "lleno" está el servicio, según su recurso más limitado.
 
-El mismo capítulo separa **síntomas** de **causas**: servir errores 500 es un síntoma; que la base de datos rechace conexiones es una posible causa. Recomienda dedicar más esfuerzo a detectar síntomas, que es lo que siente el usuario, que causas.
+El mismo capítulo separa **síntomas** de **causas**: servir errores 500 es un síntoma; que la base de datos rechace conexiones es una posible causa. Recomienda dedicar más esfuerzo a detectar síntomas, que es lo que siente el usuario, que causas. Cómo convertir esos síntomas en objetivos y alertas está en [SLI, SLO y alertas](slos-y-alertas.md).
 
 ## Cómo se estructura
 
@@ -45,7 +45,7 @@ El flujo habitual de una investigación sigue ese camino: la métrica indica que
 
 - **Trazar todas las peticiones de un sistema pequeño.** Con un solo servicio y poco tráfico, métricas y registros estructurados suelen bastar; las trazas rinden más cuando una petición cruza varios servicios.
 - **Métricas con etiquetas de valores ilimitados.** Cada combinación de etiquetas crea una serie distinta. La documentación de Micrometer pide mantener las etiquetas en conjuntos pequeños y acotados, como una región, y evitar valores como el identificador de usuario o de petición.
-- **Registrar datos sensibles.** Números de tarjeta o contraseñas no deben acabar en un registro, aunque ayude a depurar.
+- **Registrar datos sensibles.** Números de tarjeta o contraseñas no deben acabar en un registro, aunque ayude a depurar. Lo mismo vale para claves y *tokens*; ver [manejo de secretos](../seguridad/manejo-de-secretos.md).
 
 ## Qué se gana y qué se pierde
 
@@ -108,4 +108,4 @@ En .NET 8 la estructura es la misma: `ILogger` con registros estructurados y `Sy
 - Beyer, B., Jones, C., Petoff, J. y Murphy, N. R. (eds.) (2016). *Site Reliability Engineering*. O'Reilly. Capítulo 6, *Monitoring Distributed Systems*. <https://sre.google/sre-book/monitoring-distributed-systems/> (consultado el 2026-11-04; [copia archivada](https://web.archive.org/web/20261023045124/https://sre.google/sre-book/monitoring-distributed-systems/)). Las cuatro señales doradas y la distinción entre síntomas y causas.
 - Micrometer (s. f.). *Counters*. <https://docs.micrometer.io/micrometer/reference/concepts/counters.html> (consultado el 2026-11-04; [copia archivada](https://web.archive.org/web/20260422052239/https://docs.micrometer.io/micrometer/reference/concepts/counters.html)). `registry.counter(nombre, etiquetas)` y la advertencia sobre etiquetas de baja cardinalidad.
 
-Última revisión: 2026-11-04
+Última revisión: 2026-12-18

@@ -6,7 +6,7 @@
 
 ## El problema
 
-Un cliente inicia sesión y consulta `GET /pedidos/{id}` con el identificador de su pedido. El servidor comprueba que hay una sesión válida y que el usuario tiene el rol `CLIENTE`. Si el cliente cambia el `id` de la URL por el de **otro** cliente, el servidor responde con ese pedido, porque nadie comprobó que le pertenece.
+Un cliente inicia sesión y consulta `GET /pedidos/{id}` con el identificador de su pedido. El servidor comprueba que hay una [sesión válida](sesiones-y-jwt.md) y que el usuario tiene el rol `CLIENTE`. Si el cliente cambia el `id` de la URL por el de **otro** cliente, el servidor responde con ese pedido, porque nadie comprobó que le pertenece.
 
 Es el fallo que OWASP pone en primer lugar de su lista de riesgos de seguridad en APIs de 2023, con el nombre de **autorización rota a nivel de objeto** (*Broken Object Level Authorization*, BOLA). En otros contextos se le llama IDOR.
 
@@ -111,4 +111,4 @@ En una base de datos real la misma regla se escribe en la consulta (`WHERE id = 
 - OWASP (2023). *API1:2023 Broken Object Level Authorization*. OWASP API Security Top 10. <https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization> (consultado el 2026-11-04). Descripción del riesgo, escenarios de ataque y prevención, incluida la recomendación de identificadores aleatorios.
 - Saltzer, J. H. y Schroeder, M. D. (1975). The Protection of Information in Computer Systems. *Proceedings of the IEEE*, 63(9), 1278-1308. <https://doi.org/10.1109/PROC.1975.9939>. Texto en línea de los principios: <https://web.mit.edu/Saltzer/www/publications/protection/Basic.html> (consultado el 2026-11-04). Definiciones de mínimo privilegio y mediación completa; los datos de publicación se verificaron en Crossref.
 
-Última revisión: 2026-11-04
+Última revisión: 2026-12-18
