@@ -12,9 +12,9 @@ Para desarrolladores que ya programan y quieren entender por qué se recomiendan
 
 | Carpeta | Contenido | Estado |
 | --- | --- | --- |
-| `arquitectura/` | Capas, hexagonal, clean architecture, microservicios | Publicado |
-| `principios/` | SOLID; DRY, KISS y YAGNI; patrones de diseño | Publicado |
-| `git/` | Conventional Commits, estrategias de ramas, code review | Publicado |
+| `arquitectura/` | Capas, hexagonal, clean architecture, monolito modular, microservicios, CQRS, *vertical slice* | Publicado |
+| `principios/` | SOLID; DRY, KISS y YAGNI; composición sobre herencia; ley de Demeter y *Tell, Don't Ask*; patrones de diseño | Publicado |
+| `git/` | Conventional Commits, estrategias de ramas, *merge*, *rebase* y *squash*, code review | Publicado |
 | `pruebas/` | Pirámide y trofeo, dobles de prueba, TDD, pruebas de contrato | Publicado |
 | `datos/` | Transacciones y aislamiento, concurrencia optimista y pesimista, ORM y N+1, índices, migraciones de esquema | Publicado |
 | `apis/` | REST y modelo de Richardson, idempotencia, paginación, versionado y compatibilidad | Publicado |
