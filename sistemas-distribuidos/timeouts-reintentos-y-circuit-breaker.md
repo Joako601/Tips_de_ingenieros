@@ -1,6 +1,6 @@
 # Timeouts, reintentos y *circuit breaker*
 
-<!-- cspell:words Nygard Brooker Fowler Resilience4j Polly jitter backoff timeout timeouts timelimiter circuit breaker half-open Pasarela PasarelaDePagos latencia percentil reintentos reintento reintentar Antipatterns circuitbreaker desactualizados idempotente idempotentes reintenta reintentan reintentarse -->
+<!-- cspell:words Caido milisegundos Nygard Brooker Fowler Resilience4j Polly jitter backoff timeout timeouts timelimiter circuit breaker half-open Pasarela PasarelaDePagos latencia percentil reintentos reintento reintentar Antipatterns circuitbreaker desactualizados idempotente idempotentes reintenta reintentan reintentarse -->
 
 > **Tipo de página:** explicación. Te ayuda a entender cómo se protege un servicio de las llamadas lentas o fallidas a otro servicio; no es una guía de una biblioteca concreta.
 
@@ -118,13 +118,125 @@ class PasarelaDePagosHttp implements PasarelaDePagos {
 
 La documentación de Resilience4j que consulté lista `maxAttempts`, `waitDuration`, `enableExponentialBackoff` y `exponentialBackoffMultiplier` para el reintento, pero no documenta una propiedad de *jitter*. En su documentación de `Retry` la espera exponencial y la aleatoria se configuran con las fábricas `IntervalFunction.ofExponentialBackoff()` e `IntervalFunction.ofRandomized()` en código, no con una opción de YAML. Si usas la configuración de arriba, tendrás espera exponencial pero **no *jitter***; añádelo con una `IntervalFunction` propia.
 
-En .NET 8, Polly ofrece las mismas piezas (*timeout*, reintento con *backoff* y *jitter*, y *circuit breaker*) como estrategias que se encadenan alrededor de la llamada.
+**En C# con .NET 8 y Polly 8.** Comprobado: compilado y ejecutado tres veces con .NET SDK 8.0.134 y el paquete `Polly.Core` 8.9.1, contra un cliente simulado que siempre falla. Los valores imitan la configuración de Resilience4j de arriba. El respaldo es un `catch` en el adaptador, el equivalente directo de `fallbackMethod`:
+
+```csharp
+using System.Diagnostics;
+using Polly;
+using Polly.CircuitBreaker;
+using Polly.Retry;
+using Polly.Timeout;
+
+var cliente = new ClienteDePagosCaido();
+IPasarelaDePagos pasarela = new PasarelaDePagosHttp(cliente);
+
+for (var i = 1; i <= 9; i++)
+{
+    var llamadasPrevias = cliente.Llamadas;
+    var reloj = Stopwatch.StartNew();
+    var resultado = await pasarela.CobrarAsync(new SolicitudDePago(Guid.NewGuid(), 100m));
+    Console.WriteLine($"Cobro {i}: {resultado.Estado}, {cliente.Llamadas - llamadasPrevias} llamadas a la pasarela, {reloj.ElapsedMilliseconds,3} ms");
+}
+
+public record SolicitudDePago(Guid PedidoId, decimal Monto);
+
+public record ResultadoPago(Guid PedidoId, string Estado)
+{
+    public static ResultadoPago Pendiente(Guid pedidoId) => new(pedidoId, "pendiente");
+}
+
+public interface IPasarelaDePagos
+{
+    Task<ResultadoPago> CobrarAsync(SolicitudDePago solicitud, CancellationToken ct = default);
+}
+
+public interface IClienteDePagos
+{
+    Task<ResultadoPago> CobrarAsync(SolicitudDePago solicitud, CancellationToken ct);
+}
+
+public class PasarelaDePagosHttp(IClienteDePagos cliente) : IPasarelaDePagos
+{
+    private static readonly PredicateBuilder<object> FallasTransitorias = new PredicateBuilder<object>()
+        .Handle<HttpRequestException>()
+        .Handle<TimeoutRejectedException>();
+
+    // El orden importa: el reintento envuelve al circuit breaker, que envuelve al timeout de cada intento.
+    private readonly ResiliencePipeline pipeline = new ResiliencePipelineBuilder()
+        .AddRetry(new RetryStrategyOptions
+        {
+            ShouldHandle = FallasTransitorias,
+            MaxRetryAttempts = 2, // 3 intentos en total
+            Delay = TimeSpan.FromMilliseconds(200),
+            BackoffType = DelayBackoffType.Exponential,
+            UseJitter = true,
+        })
+        .AddCircuitBreaker(new CircuitBreakerStrategyOptions
+        {
+            ShouldHandle = FallasTransitorias,
+            FailureRatio = 0.5,
+            MinimumThroughput = 20,
+            SamplingDuration = TimeSpan.FromSeconds(30),
+            BreakDuration = TimeSpan.FromSeconds(30),
+        })
+        .AddTimeout(TimeSpan.FromSeconds(2))
+        .Build();
+
+    public async Task<ResultadoPago> CobrarAsync(SolicitudDePago solicitud, CancellationToken ct = default)
+    {
+        try
+        {
+            return await pipeline.ExecuteAsync(
+                async token => await cliente.CobrarAsync(solicitud, token), ct);
+        }
+        catch (Exception e) when (e is HttpRequestException or TimeoutRejectedException or BrokenCircuitException)
+        {
+            // Respaldo: el pedido queda pendiente en lugar de lanzar el error al cliente.
+            return ResultadoPago.Pendiente(solicitud.PedidoId);
+        }
+    }
+}
+
+// Simula una pasarela caída: cada llamada falla tras 10 ms.
+public class ClienteDePagosCaido : IClienteDePagos
+{
+    public int Llamadas;
+
+    public async Task<ResultadoPago> CobrarAsync(SolicitudDePago solicitud, CancellationToken ct)
+    {
+        Llamadas++;
+        await Task.Delay(10, ct);
+        throw new HttpRequestException("503 de la pasarela");
+    }
+}
+```
+
+```text
+Cobro 1: pendiente, 3 llamadas a la pasarela, 596 ms
+Cobro 2: pendiente, 3 llamadas a la pasarela, 528 ms
+Cobro 3: pendiente, 3 llamadas a la pasarela, 484 ms
+Cobro 4: pendiente, 3 llamadas a la pasarela, 423 ms
+Cobro 5: pendiente, 3 llamadas a la pasarela, 520 ms
+Cobro 6: pendiente, 3 llamadas a la pasarela, 403 ms
+Cobro 7: pendiente, 2 llamadas a la pasarela, 370 ms
+Cobro 8: pendiente, 0 llamadas a la pasarela,   0 ms
+Cobro 9: pendiente, 0 llamadas a la pasarela,   0 ms
+```
+
+Las tres ejecuciones dieron el mismo patrón; solo cambian los milisegundos, por el *jitter*. El *circuit breaker* cuenta cada intento, no cada cobro: al llegar a 20 intentos fallidos (seis cobros de 3 intentos y dos del séptimo) se abre, el tercer intento del séptimo cobro recibe `BrokenCircuitException` y, desde ahí, los cobros van al respaldo sin tocar la pasarela. Tres diferencias con la versión de Resilience4j:
+
+- **`MaxRetryAttempts` cuenta los reintentos, no los intentos.** Según la documentación de Polly, son los reintentos "además de la llamada original", así que `maxAttempts: 3` de Resilience4j equivale a `MaxRetryAttempts = 2`.
+- **El *jitter* es una opción.** `UseJitter = true` lo agrega a la espera exponencial, lo que en Resilience4j requería una `IntervalFunction` en código.
+- **La ventana del *circuit breaker* es de tiempo.** Polly calcula la proporción de fallos en `SamplingDuration` y la ignora si no hay al menos `MinimumThroughput` ejecuciones; la configuración de Resilience4j de arriba usa una ventana de las últimas 20 llamadas. Se parecen, pero no son idénticas.
 
 ## Referencias
 
 - Brooker, M. (2019). *Timeouts, retries, and backoff with jitter*. AWS Builders' Library. <https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter> (consultado el 2026-11-04; [copia archivada](https://web.archive.org/web/20261103170314/https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter)). Selección de *timeouts* por percentil, reintentos como carga adicional, espera exponencial, *jitter* e idempotencia. La URL original en `aws.amazon.com/builders-library` redirige a esta; la página publicada indica la fecha del 5 de diciembre de 2019.
 - Fowler, M. (2014). *CircuitBreaker*. <https://martinfowler.com/bliki/CircuitBreaker.html> (consultado el 2026-11-04; [copia archivada](https://web.archive.org/web/20261025012432/https://martinfowler.com/bliki/CircuitBreaker.html)). Estados del patrón, umbral de fallos y alternativas cuando la llamada falla.
 - Nygard, M. T. (2018). *Release It! Design and Deploy Production-Ready Software* (2.ª ed.). Pragmatic Bookshelf. Capítulo 4, *Stability Antipatterns*, y capítulo 5, *Stability Patterns*. Verificados los títulos de los capítulos; no se pudo confirmar en qué sección está cada patrón.
+- Polly (s. f.). *Retry resilience strategy*. <https://www.pollydocs.org/strategies/retry.html> (consultado el 2026-12-18; [copia archivada](https://web.archive.org/web/20261024092435/https://www.pollydocs.org/strategies/retry.html)). `MaxRetryAttempts` como reintentos además de la llamada original, `BackoffType`, `UseJitter` y el `ShouldHandle` por defecto.
+- Polly (s. f.). *Circuit breaker resilience strategy*. <https://www.pollydocs.org/strategies/circuit-breaker.html> (consultado el 2026-12-18; [copia archivada](https://web.archive.org/web/20260829152514/https://www.pollydocs.org/strategies/circuit-breaker.html)). `FailureRatio`, `MinimumThroughput`, `SamplingDuration`, `BreakDuration` y `BrokenCircuitException`.
+- Polly (s. f.). *Resilience pipelines*. <https://www.pollydocs.org/pipelines/index.html> (consultado el 2026-12-18; [copia archivada](https://web.archive.org/web/20260819140005/https://www.pollydocs.org/pipelines/index.html)). La primera estrategia que se agrega envuelve a las siguientes.
 - Resilience4j (s. f.). *Getting started* y *Retry*. <https://resilience4j.readme.io/docs/getting-started-3> y <https://resilience4j.readme.io/docs/retry> (consultados el 2026-11-04). Nombres de las propiedades de configuración.
 
-Última revisión: 2026-11-04
+Última revisión: 2026-12-18
