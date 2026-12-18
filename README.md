@@ -1,8 +1,8 @@
 # Tips de ingenieros
 
-Referencia en español sobre ingeniería de software: estilos de arquitectura, principios de diseño, pruebas, datos, APIs, sistemas distribuidos, seguridad, operaciones y prácticas de trabajo con Git. Cada página explica una idea con palabras propias, dice cuándo **no** conviene usarla y cita las fuentes originales para que puedas comprobar lo que afirma.
+Referencia en español sobre ingeniería de software: estilos de arquitectura, principios de diseño, pruebas, datos, APIs, sistemas distribuidos, seguridad, operaciones, modelado de dominio, concurrencia y prácticas de trabajo con Git. Cada página explica una idea con palabras propias, dice cuándo **no** conviene usarla y cita las fuentes originales para que puedas comprobar lo que afirma.
 
-> **Estado:** el plan inicial está completo, con nueve apartados. Las páginas se agregan o se corrigen de a una, por pull request.
+> **Estado:** el plan inicial de nueve apartados está completo y ya se sumaron modelado de dominio y concurrencia, así que hoy son once. Las páginas se agregan o se corrigen de a una, por pull request.
 
 ## Para quién es
 
@@ -12,9 +12,9 @@ Para desarrolladores que ya programan y quieren entender por qué se recomiendan
 
 | Carpeta | Contenido | Estado |
 | --- | --- | --- |
-| `arquitectura/` | Capas, hexagonal, clean architecture, microservicios | Publicado |
-| `principios/` | SOLID; DRY, KISS y YAGNI; patrones de diseño | Publicado |
-| `git/` | Conventional Commits, estrategias de ramas, code review | Publicado |
+| `arquitectura/` | Capas, hexagonal, clean architecture, monolito modular, microservicios, CQRS, *vertical slice* | Publicado |
+| `principios/` | SOLID; DRY, KISS y YAGNI; composición sobre herencia; ley de Demeter y *Tell, Don't Ask*; patrones de diseño | Publicado |
+| `git/` | Conventional Commits, estrategias de ramas, *merge*, *rebase* y *squash*, code review | Publicado |
 | `pruebas/` | Pirámide y trofeo, dobles de prueba, TDD, pruebas de contrato | Publicado |
 | `datos/` | Transacciones y aislamiento, concurrencia optimista y pesimista, ORM y N+1, índices, migraciones de esquema | Publicado |
 | `apis/` | REST y modelo de Richardson, idempotencia, paginación, versionado y compatibilidad | Publicado |
