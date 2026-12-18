@@ -17,8 +17,8 @@ Para desarrolladores que ya programan y quieren entender por qué se recomiendan
 | `git/` | Conventional Commits, estrategias de ramas, *merge*, *rebase* y *squash*, code review | Publicado |
 | `pruebas/` | Pirámide y trofeo, dobles de prueba, TDD, pruebas de contrato | Publicado |
 | `datos/` | Transacciones y aislamiento, concurrencia optimista y pesimista, ORM y N+1, índices, migraciones de esquema | Publicado |
-| `apis/` | REST y modelo de Richardson, idempotencia, paginación, versionado y compatibilidad | Publicado |
-| `sistemas-distribuidos/` | Outbox y eventos, sagas, timeouts, reintentos y circuit breaker | Publicado |
+| `apis/` | REST y modelo de Richardson, idempotencia, paginación, versionado y compatibilidad, webhooks | Publicado |
+| `sistemas-distribuidos/` | Outbox y eventos, sagas, timeouts, reintentos y circuit breaker, entrega de mensajes y colas de mensajes fallidos | Publicado |
 | `seguridad/` | Sesiones y JWT, autorización y BOLA, validación e inyección, OAuth 2.0 y PKCE, manejo de secretos | Publicado |
 | `operaciones/` | Logs, métricas y trazas, caché, CI/CD y feature flags, SLI, SLO y alertas | Publicado |
 | `modelado-de-dominio/` | Lenguaje ubicuo y contextos, entidades y objetos de valor, agregados | Publicado |
