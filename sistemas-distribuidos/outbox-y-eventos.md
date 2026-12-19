@@ -45,7 +45,7 @@ sequenceDiagram
 
 Lo importante está en el último paso. El relevador puede publicar el mensaje y morir **antes** de marcarlo como publicado. Al reiniciar lo publicará otra vez. Por eso el patrón da entrega **al menos una vez** (*at-least-once*) y no exactamente una vez: el mensaje no se pierde, pero puede llegar duplicado.
 
-Los consumidores tienen que tolerarlo. Richardson sugiere guardar los identificadores de los mensajes ya procesados, y señala que los consumidores suelen necesitar ser idempotentes de todos modos, porque los *brokers* también pueden entregar un mensaje más de una vez. La página [idempotencia y reintentos](../apis/idempotencia-y-reintentos.md) explica la misma idea para peticiones HTTP.
+Los consumidores tienen que tolerarlo. Richardson sugiere guardar los identificadores de los mensajes ya procesados, y señala que los consumidores suelen necesitar ser idempotentes de todos modos, porque los *brokers* también pueden entregar un mensaje más de una vez. La página [idempotencia y reintentos](../apis/idempotencia-y-reintentos.md) explica la misma idea para peticiones HTTP. Qué hacer cuando un consumidor no logra procesar un mensaje lo cubre [entrega de mensajes y colas de mensajes fallidos](entrega-de-mensajes-y-colas-de-fallidos.md).
 
 El patrón también conserva el orden en que la aplicación generó los mensajes, siempre que el relevador los lea en el orden de la tabla.
 
@@ -141,4 +141,4 @@ Con `SKIP LOCKED` dos relevadores no toman la misma fila, pero el orden entre el
 - Richardson, C. (s. f.). *Pattern: Transactional outbox*. <https://microservices.io/patterns/data/transactional-outbox.html> (consultado el 2026-11-04; [copia archivada](https://web.archive.org/web/20261023032500/https://microservices.io/patterns/data/transactional-outbox.html)). Definición del patrón, la tabla *outbox*, el relevador, los duplicados y la necesidad de consumidores idempotentes.
 - Richardson, C. (2018). *Microservices Patterns*. Manning. Capítulo 3, *Interprocess communication in a microservice architecture*; el índice del capítulo en Manning lista *Transactional outbox*, *Polling publisher* y *Transaction log tailing* entre los patrones que cubre. Verificado el listado del capítulo, no el texto de la sección.
 
-Última revisión: 2026-11-04
+Última revisión: 2026-12-18
