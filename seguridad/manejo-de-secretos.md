@@ -75,6 +75,7 @@ flowchart LR
 - **"Una variable de entorno es segura porque no está en el código."** Está fuera del repositorio, que es lo que pide Twelve-Factor, pero OWASP señala que se filtra por la lista de procesos, los procesos hijos y los registros.
 - **"La push protection me cubre."** En GitHub cualquiera con permiso de escritura puede saltarla indicando un motivo; el salto queda en el registro de auditoría. A nivel de repositorio viene desactivada y requiere GitHub Secret Protection. Por eso conviene detectar también antes del commit y en el historial.
 - **"Limpiar el historial resuelve la filtración."** GitHub pide revocar o rotar primero y advierte que la reescritura no alcanza los clones ajenos, los *forks* ni las *pull requests* que referencian el commit; su página de *secret scanning* añade que limpiar suele ser innecesario si ya revocaste. OWASP recuerda que reescribir rompe los enlaces a esos commits. Ver [merge, rebase y squash](../git/merge-rebase-y-squash.md) sobre el costo de reescribir historia compartida.
+- **"Las contraseñas de los usuarios también van al gestor de secretos."** Un secreto es algo que tu aplicación necesita usar en claro. La contraseña de un usuario nunca se recupera, solo se compara, así que se guarda con un *hash* lento y con sal, como explica [almacenamiento de contraseñas](almacenamiento-de-contrasenas.md).
 
 ## Ejemplo
 
@@ -149,4 +150,4 @@ En C# con .NET 8, `builder.Configuration.AddKeyPerFile(directoryPath: "/run/secr
 - Gitleaks (s. f.). *gitleaks* (README). <https://github.com/gitleaks/gitleaks> (consultado el 2026-12-17; [copia archivada](https://web.archive.org/web/20261217051059/https://github.com/gitleaks/gitleaks)). Modos de escaneo, *hook* para pre-commit y estado de mantenimiento.
 - Microsoft (s. f.). *Configuration in ASP.NET Core* (ASP.NET Core 8.0). <https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-8.0> (consultado el 2026-12-17; [copia archivada](https://web.archive.org/web/20261115115222/https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-8.0)). Proveedor *Key-per-file* y `AddKeyPerFile`.
 
-Última revisión: 2026-12-17
+Última revisión: 2026-12-19

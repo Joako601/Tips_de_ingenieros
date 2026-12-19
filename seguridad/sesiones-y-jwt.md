@@ -36,7 +36,7 @@ Con una sesión, la cookie debería llevar tres atributos, que OWASP marca como 
 
 - `HttpOnly`: el código JavaScript de la página no puede leerla, lo que impide robarla mediante XSS.
 - `Secure`: solo viaja por HTTPS.
-- `SameSite=Strict` (preferido) o `Lax`: limita que otros sitios la envíen, como defensa adicional contra CSRF, no como sustituto de otras defensas.
+- `SameSite=Strict` (preferido) o `Lax`: limita que otros sitios la envíen, como defensa adicional contra CSRF, no como sustituto de otras defensas. CORS tampoco protege contra CSRF; [CORS y la política del mismo origen](cors-y-politica-del-mismo-origen.md) explica por qué.
 
 OWASP pide también renovar el identificador al iniciar sesión (evita la fijación de sesión), poner un tiempo de inactividad y uno absoluto, aplicados en el servidor, e **invalidar la sesión en el servidor** al cerrar sesión: borrar la cookie del navegador no invalida una copia robada.
 
@@ -101,4 +101,4 @@ En .NET 8 la estructura es la misma: autenticación con cookie para la web propi
 - Lodderstedt, T., Bradley, J., Labunets, A. y Fett, D. (2025). *RFC 9700: Best Current Practice for OAuth 2.0 Security*. <https://www.rfc-editor.org/rfc/rfc9700> (consultado el 2026-11-04). Sección 2.2.2: *refresh tokens* de clientes públicos vinculados al emisor o con rotación.
 - OWASP (s. f.). *Session Management Cheat Sheet*. <https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html> (consultado el 2026-11-04). Identificador opaco y con entropía, atributos de la cookie, renovación, expiración, invalidación en el servidor y no usar `localStorage`.
 
-Última revisión: 2026-12-18
+Última revisión: 2026-12-19
