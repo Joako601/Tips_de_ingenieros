@@ -14,7 +14,7 @@ La **entrega continua** (*continuous delivery*) es una disciplina en la que el s
 
 Para que `main` esté siempre desplegable aunque una función esté a medias, hay que separar dos actos que suelen confundirse:
 
-- **Desplegar** es un acto técnico: el código llega a producción. Que eso pase sin cortar peticiones depende de las sondas y del [apagado ordenado](health-checks-y-apagado-ordenado.md) de cada instancia.
+- **Desplegar** es un acto técnico: el código llega a producción. Que eso pase sin cortar peticiones depende de las sondas y del [apagado ordenado](health-checks-y-apagado-ordenado.md) de cada instancia, y a cuántos usuarios llega primero lo deciden los [despliegues canary y azul-verde](despliegues-canary-y-azul-verde.md).
 - **Lanzar** es un acto de producto: la función queda disponible para los usuarios.
 
 La herramienta que los separa es el ***feature flag*** (o *feature toggle*, interruptor de funcionalidad). Pete Hodgson, en su artículo en el sitio de Fowler, describe los **interruptores de lanzamiento** (*release toggles*) como una forma de enviar a producción código sin terminar, latente, que quizá nunca se encienda; permiten además [integrar a `main` con frecuencia](../git/estrategias-de-ramas.md) y que el equipo de producto decida cuándo lanzar.
@@ -127,4 +127,4 @@ Los dos caminos de `calcularEnvio` se pueden probar fijando la decisión sin toc
 - Humble, J. y Farley, D. (2010). *Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation*. Addison-Wesley. Citado a través de Fowler, que lo llama el libro fundacional del tema; no se consultó el texto.
 - U.S. Securities and Exchange Commission (2013). *In the Matter of Knight Capital Americas LLC* (Securities Exchange Act Release No. 34-70694, 16 de octubre de 2013). <https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf> (consultado el 2026-11-04; [copia archivada](https://web.archive.org/web/20261021042643/https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf)). Párrafos 12 a 15: despliegue del código nuevo, bandera reutilizada, código Power Peg aún presente y servidor sin actualizar.
 
-Última revisión: 2026-12-19
+Última revisión: 2026-12-20
