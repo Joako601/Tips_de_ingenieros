@@ -28,7 +28,7 @@ Oracle insiste en un punto: los hilos virtuales no son hilos más rápidos. No e
 
 **Un hilo virtual por tarea.** `Executors.newVirtualThreadPerTaskExecutor()` crea un hilo virtual nuevo para cada tarea que le envías. Su `close()` espera a que todas terminen, así que encaja en un `try` con recursos.
 
-**Nunca un pool de hilos virtuales.** Un pool existe para repartir un recurso caro. Los hilos virtuales son baratos: Oracle recomienda que cada uno represente una tarea, no un recurso compartido. Si necesitas limitar cuántas tareas tocan algo a la vez, usa un `Semaphore`. Un pool de conexiones a la base ya hace ese papel: con diez conexiones, el hilo once espera, y no hace falta otro semáforo encima.
+**Nunca un pool de hilos virtuales.** Un pool existe para repartir un recurso caro. Los hilos virtuales son baratos: Oracle recomienda que cada uno represente una tarea, no un recurso compartido. Si necesitas limitar cuántas tareas tocan algo a la vez, usa un `Semaphore`. Un [pool de conexiones](../datos/pool-de-conexiones.md) a la base ya hace ese papel: con diez conexiones, el hilo once espera, y no hace falta otro semáforo encima.
 
 **Fijación (*pinning*) en Java 21.** Hay casos en que el hilo virtual no se puede desmontar al bloquearse y retiene a su portador. En Java 21 pasa cuando ejecuta código dentro de un bloque o método `synchronized`, o un método nativo o una función externa. La fijación no hace incorrecto el programa, pero le quita escala: si todos los portadores quedan fijados, los demás hilos virtuales esperan.
 
@@ -185,4 +185,4 @@ La versión con `await` tardó entre 112 y 117 ms en las tres ejecuciones, del m
 - Microsoft (s. f.). *Asynchronous programming with async and await*. <https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/> (consultado el 2026-12-17; [copia archivada](https://web.archive.org/web/20261213184511/https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/)). `await` no bloquea el hilo mientras la tarea espera.
 - Microsoft (s. f.). *The managed thread pool*. <https://learn.microsoft.com/en-us/dotnet/standard/threading/the-managed-thread-pool> (consultado el 2026-12-18; [copia archivada](https://web.archive.org/web/20261003150602/https://learn.microsoft.com/en-us/dotnet/standard/threading/the-managed-thread-pool)). Secciones *Thread pool minimums* y *When not to use thread pool threads*: hilos creados a demanda hasta un mínimo y tareas bloqueadas que impiden que otras empiecen.
 
-Última revisión: 2026-12-18
+Última revisión: 2026-12-19
