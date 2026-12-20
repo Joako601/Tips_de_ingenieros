@@ -46,7 +46,7 @@ Las tres piezas se colocan alrededor de la llamada, y el orden importa:
 
 Además, el cliente necesita un plan para cuando la llamada falla igualmente. Fowler menciona como alternativas poner la petición en cola para más tarde o mostrar datos desactualizados. Para un pago, lo habitual es dejar el pedido en un estado pendiente de pago; eso enlaza con las [sagas](sagas.md).
 
-Solo se reintenta lo que es seguro repetir. Una llamada con efectos, como cobrar, solo puede reintentarse si es idempotente, como explica la página de [idempotencia](../apis/idempotencia-y-reintentos.md).
+Solo se reintenta lo que es seguro repetir. Una llamada con efectos, como cobrar, solo puede reintentarse si es idempotente, como explica la página de [idempotencia](../apis/idempotencia-y-reintentos.md). Si el servidor responde `429` con `Retry-After`, la espera la indica él, como explica [límites de tasa y cuotas](../apis/limites-de-tasa-y-cuotas.md).
 
 ## Cuándo no usarlo
 
@@ -239,4 +239,4 @@ Las tres ejecuciones dieron el mismo patrón; solo cambian los milisegundos, por
 - Polly (s. f.). *Resilience pipelines*. <https://www.pollydocs.org/pipelines/index.html> (consultado el 2026-12-18; [copia archivada](https://web.archive.org/web/20260819140005/https://www.pollydocs.org/pipelines/index.html)). La primera estrategia que se agrega envuelve a las siguientes.
 - Resilience4j (s. f.). *Getting started* y *Retry*. <https://resilience4j.readme.io/docs/getting-started-3> y <https://resilience4j.readme.io/docs/retry> (consultados el 2026-11-04). Nombres de las propiedades de configuración.
 
-Última revisión: 2026-12-18
+Última revisión: 2026-12-20
