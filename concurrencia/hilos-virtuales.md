@@ -12,7 +12,7 @@ Antes de Java 21, cada `Thread` era un hilo de plataforma: una capa delgada sobr
 
 Con 200 hilos, la petición 201 espera en una cola aunque la CPU esté casi ociosa. El límite no lo pone el procesador, sino cuántos hilos bloqueados aguanta el proceso.
 
-La respuesta habitual fue la programación asíncrona o reactiva. Spring Framework explica que creó WebFlux por la necesidad de una pila web no bloqueante que maneje la concurrencia con pocos hilos. El costo es otro estilo de código, no bloqueante y declarativo, con una curva de aprendizaje que Spring describe como empinada. La misma documentación reconoce que el código imperativo es el más fácil de escribir, entender y depurar.
+La respuesta habitual fue la [programación asíncrona](programacion-asincrona.md) o reactiva. Spring Framework explica que creó WebFlux por la necesidad de una pila web no bloqueante que maneje la concurrencia con pocos hilos. El costo es otro estilo de código, no bloqueante y declarativo, con una curva de aprendizaje que Spring describe como empinada. La misma documentación reconoce que el código imperativo es el más fácil de escribir, entender y depurar.
 
 ## La idea central
 
@@ -185,4 +185,4 @@ La versión con `await` tardó entre 112 y 117 ms en las tres ejecuciones, del m
 - Microsoft (s. f.). *Asynchronous programming with async and await*. <https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/> (consultado el 2026-12-17; [copia archivada](https://web.archive.org/web/20261213184511/https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/)). `await` no bloquea el hilo mientras la tarea espera.
 - Microsoft (s. f.). *The managed thread pool*. <https://learn.microsoft.com/en-us/dotnet/standard/threading/the-managed-thread-pool> (consultado el 2026-12-18; [copia archivada](https://web.archive.org/web/20261003150602/https://learn.microsoft.com/en-us/dotnet/standard/threading/the-managed-thread-pool)). Secciones *Thread pool minimums* y *When not to use thread pool threads*: hilos creados a demanda hasta un mínimo y tareas bloqueadas que impiden que otras empiecen.
 
-Última revisión: 2026-12-19
+Última revisión: 2026-12-21
