@@ -51,7 +51,7 @@ Una variante más avanzada usa bases separadas, una optimizada para escribir y o
 
 ## Confusiones frecuentes
 
-- **"CQRS exige *Event Sourcing*, colas de mensajes y dos bases de datos."** No. Fowler menciona que los modelos pueden compartir la misma base, y Young describe la separación de lecturas como un cambio de costo bajo o nulo frente a la arquitectura original. Young sí considera que CQRS y *Event Sourcing* se complementan bien, pero son patrones distintos.
+- **"CQRS exige *Event Sourcing*, colas de mensajes y dos bases de datos."** No. Fowler menciona que los modelos pueden compartir la misma base, y Young describe la separación de lecturas como un cambio de costo bajo o nulo frente a la arquitectura original. Young sí considera que CQRS y *Event Sourcing* se complementan bien, pero son patrones distintos; [*event sourcing*](event-sourcing.md) tiene su propia página.
 - **"CQRS es lo mismo que CQS."** CQS es una regla para métodos: un método cambia el estado o devuelve un dato. CQRS aplica la separación a modelos enteros.
 - **"Los comandos nunca devuelven nada."** Esa es la regla de CQS para métodos. En una API con CQRS es habitual que crear un pedido devuelva su identificador; lo importante es que el modelo de escritura no se use para armar consultas.
 - **"CQRS es una arquitectura para todo el sistema."** Fowler la recomienda solo en partes del sistema donde el beneficio compensa el costo.
