@@ -28,7 +28,7 @@ La especificación solo hace obligatorios dos tipos, `feat` (una función nueva)
 | `feat` | Sube el número menor (`1.4.2` → `1.5.0`) |
 | `!` o pie `BREAKING CHANGE` | Sube el número mayor (`1.4.2` → `2.0.0`) |
 
-Cualquier otro tipo está permitido, pero no tiene efecto en la versión salvo que marque un cambio incompatible.
+Cualquier otro tipo está permitido, pero no tiene efecto en la versión salvo que marque un cambio incompatible. [Versionado semántico y *releases*](versionado-semantico-y-releases.md) explica qué promete cada número, cómo se ordenan las versiones previas y cómo se arma el registro de cambios.
 
 ## Cómo se estructura
 
@@ -157,4 +157,4 @@ export default {
 - Git (s. f.). *git-interpret-trailers*. <https://git-scm.com/docs/git-interpret-trailers> (consultado el 2026-10-23; [copia archivada](https://web.archive.org/web/20260925170148/https://git-scm.com/docs/git-interpret-trailers)). Formato de los *trailers* en el que se inspiran los pies.
 - commitlint (s. f.). *@commitlint/config-conventional*. <https://github.com/conventional-changelog/commitlint/tree/master/%40commitlint/config-conventional> (consultado el 2026-10-23; [copia archivada](https://web.archive.org/web/20261014023521/https://github.com/conventional-changelog/commitlint/tree/master/%40commitlint/config-conventional)). Lista de tipos por defecto y reglas de validación.
 
-Última revisión: 2026-10-26
+Última revisión: 2026-12-21
