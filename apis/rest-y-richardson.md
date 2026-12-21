@@ -40,11 +40,11 @@ En el **nivel 2**, cada método HTTP se usa con el significado que le da la espe
 - **`POST` no es seguro ni idempotente:** se usa para crear o para operaciones que no encajan en los otros métodos.
 - **Los códigos de estado dicen qué pasó.** `201 Created` indica que se creó un recurso, y la cabecera `Location` dice dónde está. `409 Conflict` indica un conflicto con el estado actual del recurso.
 
-Para los errores, el **RFC 9457** (*Problem Details for HTTP APIs*, 2023) define un formato estándar en JSON, con el tipo de contenido `application/problem+json` y campos como `type`, `title`, `status` y `detail`. Reemplaza al RFC 7807. Spring Boot 3 lo soporta con la clase `ProblemDetail`.
+Para los errores, el **RFC 9457** (*Problem Details for HTTP APIs*, 2023) define un formato estándar en JSON, con el tipo de contenido `application/problem+json` y campos como `type`, `title`, `status` y `detail`. Reemplaza al RFC 7807. Spring Boot 3 lo soporta con la clase `ProblemDetail`. [Manejo de errores](../principios/manejo-de-errores.md) explica qué errores conviene tratar como rechazos y cuáles como excepciones antes de llegar a este formato.
 
 ## Cuándo no usarlo
 
-- **Para llamadas internas entre servicios con contrato estricto y alto volumen.** Un protocolo de llamadas remotas tipado, como gRPC, puede encajar mejor que recursos y representaciones.
+- **Para llamadas internas entre servicios con contrato estricto y alto volumen.** Un protocolo de llamadas remotas tipado, como gRPC, puede encajar mejor que recursos y representaciones. [REST, gRPC y GraphQL](rest-grpc-y-graphql.md) compara los tres estilos.
 - **El nivel 3 cuando ningún cliente va a seguir los enlaces.** La hipermedia rinde cuando los clientes descubren las acciones posibles en tiempo de ejecución. Si todos los clientes tienen las URLs escritas en el código, los enlaces agregan bytes y trabajo sin beneficio.
 - **Forzar todo en recursos y métodos.** Algunas operaciones son acciones de negocio, como cancelar un pedido. Modelarlas como `POST /pedidos/123/cancelacion` es razonable, aunque no sea un recurso "puro".
 
@@ -123,4 +123,4 @@ En C# con .NET 8, `Results.Created(...)` y `Results.Problem(...)` cumplen el mis
 - Nottingham, M., Wilde, E. y Dalal, S. (2023). *RFC 9457: Problem Details for HTTP APIs*. <https://www.rfc-editor.org/rfc/rfc9457> (consultado el 2026-10-29; [copia archivada](https://web.archive.org/web/20260514123618/https://www.rfc-editor.org/rfc/rfc9457)). Formato estándar de errores, que reemplaza al RFC 7807.
 - Spring (s. f.). *Error Responses* (Spring Framework Reference). <https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html> (consultado el 2026-10-29; [copia archivada](https://web.archive.org/web/20260918205837/https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html)). Soporte del RFC 9457 con `ProblemDetail`.
 
-Última revisión: 2026-10-29
+Última revisión: 2026-12-21

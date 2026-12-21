@@ -57,7 +57,7 @@ Subir el nivel de aislamiento no siempre es la respuesta:
 
 - **"ACID significa que las transacciones se ejecutan de una en una."** Eso sería aislamiento serializable, y casi ninguna base lo usa por defecto. Con `READ COMMITTED` dos transacciones pueden leer el mismo dato y pisarse.
 - **"`@Transactional` evita los problemas de concurrencia."** Garantiza atomicidad: si algo falla, se deshace todo. No impide que otra transacción lea el mismo stock al mismo tiempo.
-- **"La C de ACID es la misma consistencia que la del teorema CAP."** Son cosas distintas. En ACID, consistencia significa que se respetan las reglas de los datos; en sistemas distribuidos, que todos los nodos ven el mismo valor. Martin Kleppmann señala además que la C de ACID depende sobre todo de la aplicación, no de la base.
+- **"La C de ACID es la misma consistencia que la del teorema CAP."** Son cosas distintas ([CAP, PACELC y consistencia eventual](../sistemas-distribuidos/cap-pacelc-y-consistencia-eventual.md) trata la segunda). En ACID, consistencia significa que se respetan las reglas de los datos; en sistemas distribuidos, que todos los nodos ven el mismo valor. Martin Kleppmann señala además que la C de ACID depende sobre todo de la aplicación, no de la base.
 - **"`REPEATABLE READ` significa lo mismo en todos los motores."** Berenson y sus colegas mostraron que las definiciones del estándar son ambiguas, y cada motor las implementa distinto. Hay que leer la documentación del motor que usas.
 
 ## Ejemplo
@@ -130,4 +130,4 @@ En C# con .NET 8 y EF Core 8, `ExecuteUpdateAsync` permite la misma sentencia at
 - Spring (s. f.). *Enum Class Isolation*. <https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/annotation/Isolation.html> (consultado el 2026-10-28; [copia archivada](https://web.archive.org/web/20260607194214/https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/annotation/Isolation.html)). `Isolation.DEFAULT` usa el nivel de la base de datos.
 - Kleppmann, M. (2017). *Designing Data-Intensive Applications*. O'Reilly Media. ISBN 978-1-449-37332-0. Cap. 7 (*Transactions*): significado de cada letra de ACID, niveles débiles de aislamiento y actualizaciones perdidas.
 
-Última revisión: 2026-10-28
+Última revisión: 2026-12-21

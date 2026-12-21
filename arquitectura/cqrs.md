@@ -31,7 +31,7 @@ flowchart LR
 
 En la versión más simple, los dos modelos comparten la misma base de datos: el lado de escritura usa entidades y el de lectura usa consultas SQL que devuelven exactamente lo que la vista necesita. Fowler lo describe así: la base de datos actúa como medio de comunicación entre los dos modelos.
 
-Una variante más avanzada usa bases separadas, una optimizada para escribir y otra para leer, sincronizadas por eventos. Esa variante trae consistencia eventual: la pantalla puede mostrar datos de hace unos segundos.
+Una variante más avanzada usa bases separadas, una optimizada para escribir y otra para leer, sincronizadas por eventos. Esa variante trae [consistencia eventual](../sistemas-distribuidos/cap-pacelc-y-consistencia-eventual.md): la pantalla puede mostrar datos de hace unos segundos.
 
 ## Cuándo no usarlo
 
@@ -120,4 +120,4 @@ En C# con .NET 8 es común el mismo reparto: Entity Framework Core en el lado de
 - Fowler, M. (2005). *CommandQuerySeparation*. <https://martinfowler.com/bliki/CommandQuerySeparation.html> (consultado el 2026-10-27; [copia archivada](https://web.archive.org/web/20260905053416/https://martinfowler.com/bliki/CommandQuerySeparation.html)). Explicación del principio de Meyer y sus excepciones.
 - Meyer, B. (1988). *Object-Oriented Software Construction*. Prentice Hall. Formulación original de *Command-Query Separation*.
 
-Última revisión: 2026-10-27
+Última revisión: 2026-12-21

@@ -13,12 +13,12 @@ Para desarrolladores que ya programan y quieren entender por qué se recomiendan
 | Carpeta | Contenido | Estado |
 | --- | --- | --- |
 | `arquitectura/` | Capas, hexagonal, clean architecture, monolito modular, microservicios, CQRS, *vertical slice* | Publicado |
-| `principios/` | SOLID; DRY, KISS y YAGNI; composición sobre herencia; ley de Demeter y *Tell, Don't Ask*; patrones de diseño | Publicado |
-| `git/` | Conventional Commits, estrategias de ramas, *merge*, *rebase* y *squash*, code review | Publicado |
+| `principios/` | SOLID; DRY, KISS y YAGNI; composición sobre herencia; ley de Demeter y *Tell, Don't Ask*; patrones de diseño, manejo de errores | Publicado |
+| `git/` | Conventional Commits, estrategias de ramas, *merge*, *rebase* y *squash*, code review, versionado semántico y *releases* | Publicado |
 | `pruebas/` | Pirámide y trofeo, dobles de prueba, TDD, pruebas de contrato | Publicado |
-| `datos/` | Transacciones y aislamiento, concurrencia optimista y pesimista, ORM y N+1, índices, migraciones de esquema, pool de conexiones | Publicado |
-| `apis/` | REST y modelo de Richardson, idempotencia, paginación, versionado y compatibilidad, webhooks, límites de tasa y cuotas | Publicado |
-| `sistemas-distribuidos/` | Outbox y eventos, sagas, timeouts, reintentos y circuit breaker, entrega de mensajes y colas de mensajes fallidos | Publicado |
+| `datos/` | Transacciones y aislamiento, concurrencia optimista y pesimista, ORM y N+1, índices, migraciones de esquema, pool de conexiones, replicación y particionado | Publicado |
+| `apis/` | REST y modelo de Richardson, idempotencia, paginación, versionado y compatibilidad, webhooks, límites de tasa y cuotas, REST, gRPC y GraphQL | Publicado |
+| `sistemas-distribuidos/` | Outbox y eventos, sagas, timeouts, reintentos y circuit breaker, entrega de mensajes y colas de mensajes fallidos, CAP, PACELC y consistencia eventual | Publicado |
 | `seguridad/` | Sesiones y JWT, autorización y BOLA, validación e inyección, OAuth 2.0 y PKCE, manejo de secretos, almacenamiento de contraseñas, CORS y política del mismo origen, dependencias y cadena de suministro | Publicado |
 | `operaciones/` | Logs, métricas y trazas, caché, CI/CD y feature flags, SLI, SLO y alertas, health checks y apagado ordenado, despliegues canary y azul-verde | Publicado |
 | `modelado-de-dominio/` | Lenguaje ubicuo y contextos, entidades y objetos de valor, agregados | Publicado |
