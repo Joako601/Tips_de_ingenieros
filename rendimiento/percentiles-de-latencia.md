@@ -1,6 +1,6 @@
 # Percentiles de latencia
 
-<!-- cspell:words André Luiz Percentil javac percentil println recalcular teoria -->
+<!-- cspell:words André Luiz Percentil javac percentil println recalcular teoria cacm -->
 
 > **Tipo de página:** explicación. Te ayuda a medir cuánto tarda un servicio de una forma que muestre lo que viven los usuarios más afectados, y a entender por qué la cola de la distribución pesa más cuando un servicio llama a muchos; no es una guía de una herramienta de monitoreo.
 
@@ -121,7 +121,7 @@ La media de 30.7 ms está por encima de casi todas las peticiones (el p90 es 25.
 
 ## Referencias
 
-- Dean, J. y Barroso, L. A. (2013). *The Tail at Scale*. Communications of the ACM, 56(2). <https://cacm.acm.org/research/the-tail-at-scale/> (consultado el 2026-12-21; [copia archivada](https://web.archive.org/web/20251114001632/https://cacm.acm.org/research/the-tail-at-scale/)). Ejemplo de 100 servidores con p99 de un segundo (63 %) y peticiones de cobertura con su carga extra cercana al 5 %.
+- Dean, J. y Barroso, L. A. (2013). *The Tail at Scale*. Communications of the ACM, 56(2), 74-80. <https://doi.org/10.1145/2408776.2408794> (consultado el 2026-12-21; [copia archivada de la versión en cacm.acm.org](https://web.archive.org/web/20251114001632/https://cacm.acm.org/research/the-tail-at-scale/)). Ejemplo de 100 servidores con p99 de un segundo (63 %) y peticiones de cobertura con su carga extra cercana al 5 %.
 - Jones, C., Wilkes, J. y Murphy, N., con Smith, C. (2016). *Service Level Objectives*. En B. Beyer et al. (eds.), *Site Reliability Engineering*. O'Reilly. <https://sre.google/sre-book/service-level-objectives/> (consultado el 2026-12-21; [copia archivada](https://web.archive.org/web/20261218200311/https://sre.google/sre-book/service-level-objectives/)). Cap. 4: métricas como distribuciones, percentiles altos frente al promedio y la figura 4-1.
 
 Última revisión: 2026-12-21
