@@ -62,7 +62,7 @@ Cada fila combina dos ventanas. La larga evita avisar por picos que apenas tocan
 
 - **"SLA y SLO son lo mismo."** El capítulo 4 reconoce que mucha gente dice SLA cuando habla de un SLO. La diferencia es la consecuencia pactada: el SLA la tiene, el SLO no.
 - **"Más nueves siempre es mejor."** Cada nueve cuesta mucho más que el anterior y gasta trabajo que podría ir a funciones que el usuario sí nota.
-- **"Si el promedio de latencia está bien, el servicio está bien."** El promedio esconde a los usuarios que esperan veinte veces más. Usa percentiles.
+- **"Si el promedio de latencia está bien, el servicio está bien."** El promedio esconde a los usuarios que esperan veinte veces más. Usa percentiles; [percentiles de latencia](../rendimiento/percentiles-de-latencia.md) explica por qué y cómo crece la cola con el *fan-out*.
 - **"Alerta cuando la tasa de errores supere el SLO durante diez minutos."** Es el primer enfoque que analiza el *workbook*, y su defecto es la precisión: con un SLO de 99,9 % podrías recibir hasta 144 avisos al día, no atender ninguno y aun así cumplir el SLO.
 - **"Superar el SLO de sobra no tiene costo."** Los usuarios se apoyan en lo que el servicio ofrece de verdad, no en lo que promete. El capítulo 4 cuenta que el servicio de bloqueos Chubby de Google se volvió tan fiable que otros equipos dependían de él como si nunca fallara; el equipo de SRE empezó a provocar caídas planificadas cuando un trimestre pasaba sin fallos reales.
 
@@ -146,4 +146,4 @@ En C# con .NET 8, ASP.NET Core registra la duración de cada petición en la mé
 - Prometheus (s. f.). *Query functions*. <https://prometheus.io/docs/prometheus/latest/querying/functions/> (consultado el 2026-12-17; [copia archivada](https://web.archive.org/web/20261210215700/https://prometheus.io/docs/prometheus/latest/querying/functions/)). `histogram_quantile` con `sum by (le)`.
 - Newton-King, J. (2024). *Introducing ASP.NET Core metrics and Grafana dashboards in .NET 8*. <https://devblogs.microsoft.com/dotnet/introducing-aspnetcore-metrics-and-grafana-dashboards-in-dotnet-8/> (consultado el 2026-12-17; [copia archivada](https://web.archive.org/web/20260616203202/https://devblogs.microsoft.com/dotnet/introducing-aspnetcore-metrics-and-grafana-dashboards-in-dotnet-8/)). Métrica `http.server.request.duration` de ASP.NET Core en .NET 8.
 
-Última revisión: 2026-12-17
+Última revisión: 2026-12-21

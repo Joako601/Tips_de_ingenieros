@@ -48,7 +48,7 @@ flowchart LR
 - La **raíz** (`Pedido`) es el único punto de entrada. Quien quiere agregar una línea se lo pide al pedido, y el pedido decide si puede.
 - Las **líneas** no se modifican por otro camino. Si se expone la lista, se entrega como vista de solo lectura.
 - El **cliente** es otro agregado. El pedido guarda su identificador, no el objeto, de modo que cargar un pedido no carga a su cliente ni sus otros pedidos.
-- Una **transacción** modifica un agregado. Si una operación necesita cambiar dos, el segundo cambio se realiza después, a partir de un evento, y se acepta un breve desfase. Cómo se publica ese evento sin perderlo se explica en [el patrón *outbox*](../sistemas-distribuidos/outbox-y-eventos.md); cómo se deshace si falla, en las [sagas](../sistemas-distribuidos/sagas.md).
+- Una **transacción** modifica un agregado. Si una operación necesita cambiar dos, el segundo cambio se realiza después, a partir de un [evento de dominio](eventos-de-dominio.md), y se acepta un breve desfase. Cómo se publica ese evento sin perderlo se explica en [el patrón *outbox*](../sistemas-distribuidos/outbox-y-eventos.md); cómo se deshace si falla, en las [sagas](../sistemas-distribuidos/sagas.md).
 
 ## Cuándo no usarlo
 
@@ -123,4 +123,4 @@ El máximo de tres líneas es solo para que el ejemplo muestre el rechazo: en un
 - Fowler, M. (2013). *DDD_Aggregate*. <https://martinfowler.com/bliki/DDD_Aggregate.html> (consultado el 2026-11-09; [copia archivada](https://web.archive.org/web/20261025013342/https://martinfowler.com/bliki/DDD_Aggregate.html)). Definición, raíz, transacciones dentro de un agregado y la advertencia sobre las colecciones.
 - Vernon, V. (2011). *Effective Aggregate Design*, partes I y II. DDD Community. <https://www.dddcommunity.org/library/vernon_2011/> (consultado el 2026-11-09; [copia archivada](https://web.archive.org/web/20261007040154/https://www.dddcommunity.org/library/vernon_2011/)). Textos: <https://www.dddcommunity.org/wp-content/uploads/files/pdf_articles/Vernon_2011_1.pdf> ([copia archivada](https://web.archive.org/web/20260907003416/https://www.dddcommunity.org/wp-content/uploads/files/pdf_articles/Vernon_2011_1.pdf)) y <https://www.dddcommunity.org/wp-content/uploads/files/pdf_articles/Vernon_2011_2.pdf> ([copia archivada](https://web.archive.org/web/20260712035234/https://www.dddcommunity.org/wp-content/uploads/files/pdf_articles/Vernon_2011_2.pdf)). Reglas de diseño: invariantes verdaderas, agregados pequeños, referencia por identidad y consistencia eventual. La parte III (proceso de descubrimiento) no se consultó.
 
-Última revisión: 2026-11-09
+Última revisión: 2026-12-21
